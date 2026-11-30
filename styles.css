@@ -2,6 +2,24 @@
     color: #d40000;
 }
 
+.adobe-express-name {
+    display: inline-block;
+}
+
+@supports (background-clip: text) {
+    .adobe-express-name {
+        background-image: linear-gradient(90deg, #6534c4, #1855bf, #007b68, #906000, #bb3b00, #bf246d);
+        background-clip: text;
+        color: transparent;
+    }
+}
+
+@media (forced-colors: active) {
+    .adobe-express-name {
+        color: inherit;
+    }
+}
+
 :root {
     color-scheme: light;
     --background: #fff;
