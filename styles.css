@@ -90,6 +90,7 @@ h3 {
 }
 
 .page {
+    --header-min-height: 7rem;
     width: min(100% - 6rem, 62rem);
     margin-inline: auto;
 }
@@ -115,7 +116,7 @@ h3 {
     align-items: center;
     justify-content: space-between;
     gap: 2rem;
-    min-height: 7rem;
+    min-height: var(--header-min-height);
     border-bottom: 1px solid var(--rule);
 }
 
@@ -146,6 +147,11 @@ h3 {
 
 .nav-links a:hover {
     text-decoration: underline;
+}
+
+.opening {
+    min-height: calc(100vh - var(--header-min-height));
+    min-height: calc(100svh - var(--header-min-height));
 }
 
 .intro {
@@ -439,6 +445,10 @@ h3 {
 
     .page {
         width: 100%;
+    }
+
+    .opening {
+        min-height: 0;
     }
 
     .site-header nav,
