@@ -209,8 +209,28 @@ h3 {
     animation-name: ink-write-keyboard;
 }
 
-.ink-drawing.is-animated .ink-line-terminal {
-    animation-name: ink-write-terminal;
+.ink-drawing.is-animated .ink-line-axes {
+    animation-name: ink-write-axes;
+}
+
+.ink-drawing.is-animated .ink-spike-1 {
+    animation-name: ink-spike-1;
+}
+
+.ink-drawing.is-animated .ink-spike-2 {
+    animation-name: ink-spike-2;
+}
+
+.ink-drawing.is-animated .ink-spike-3 {
+    animation-name: ink-spike-3;
+}
+
+.ink-drawing.is-animated .ink-spike-4 {
+    animation-name: ink-spike-4;
+}
+
+.ink-drawing.is-animated .ink-spike-5 {
+    animation-name: ink-spike-5;
 }
 
 .ink-drawing.is-paused .ink-line,
@@ -276,10 +296,45 @@ h3 {
     94%, 100% { stroke-dashoffset: 0; opacity: 0; }
 }
 
-@keyframes ink-write-terminal {
+@keyframes ink-write-axes {
+    0%, 47% { stroke-dashoffset: 1000; opacity: 0; }
+    48% { stroke-dashoffset: 1000; opacity: 1; }
+    58%, 84% { stroke-dashoffset: 0; opacity: 1; }
+    94%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes ink-spike-1 {
+    0%, 59% { stroke-dashoffset: 1000; opacity: 0; }
+    60% { stroke-dashoffset: 1000; opacity: 1; }
+    64%, 84% { stroke-dashoffset: 0; opacity: 1; }
+    94%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes ink-spike-2 {
     0%, 63% { stroke-dashoffset: 1000; opacity: 0; }
     64% { stroke-dashoffset: 1000; opacity: 1; }
-    77%, 84% { stroke-dashoffset: 0; opacity: 1; }
+    68%, 84% { stroke-dashoffset: 0; opacity: 1; }
+    94%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes ink-spike-3 {
+    0%, 67% { stroke-dashoffset: 1000; opacity: 0; }
+    68% { stroke-dashoffset: 1000; opacity: 1; }
+    72%, 84% { stroke-dashoffset: 0; opacity: 1; }
+    94%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes ink-spike-4 {
+    0%, 71% { stroke-dashoffset: 1000; opacity: 0; }
+    72% { stroke-dashoffset: 1000; opacity: 1; }
+    76%, 84% { stroke-dashoffset: 0; opacity: 1; }
+    94%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes ink-spike-5 {
+    0%, 75% { stroke-dashoffset: 1000; opacity: 0; }
+    76% { stroke-dashoffset: 1000; opacity: 1; }
+    80%, 84% { stroke-dashoffset: 0; opacity: 1; }
     94%, 100% { stroke-dashoffset: 0; opacity: 0; }
 }
 
