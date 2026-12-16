@@ -15,11 +15,15 @@ Open <http://localhost:8000>. Edit `index.html` for content and `styles.css`
 for appearance. The site uses Iowan Old Style when installed, with Source Serif 4
 via Google Fonts as the web fallback and system serif fonts if it cannot load.
 
-The introduction includes a hand-drawn computer on a dot grid, built as an inline
-SVG and animated with CSS. Its screen draws two axes, followed by five spike arrows
-appearing from left to right.
+The introduction includes a hand-drawn neuron on a dot grid, built as an inline
+SVG and animated with CSS. Three incoming spikes travel along its dendrites,
+build up in the cell body, and trigger one outgoing spike along the axon.
 `drawing.js` handles pause/play and stops motion while the drawing is offscreen.
 Reduced-motion preferences, printing, and disabled JavaScript show a still drawing.
+
+The previous computer animation is preserved at `drawings/computer.html`, including
+its original SVG, spike plot, and pause/play controls. Open that page to preview it.
+Both drawings use the shared stylesheet and animation controls.
 
 The original bachelor's date range was `2021 - 2014`. The page shows only
 the start year until the correct end year is confirmed.

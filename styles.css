@@ -200,6 +200,22 @@ h3 {
     opacity: 0.65;
 }
 
+.drawing-preview {
+    display: grid;
+    place-items: center;
+    min-height: 100svh;
+    padding: 2rem 1.5rem;
+}
+
+.drawing-preview-content {
+    width: min(100%, 36rem);
+}
+
+.drawing-preview-content > a {
+    display: inline-block;
+    margin-bottom: 2rem;
+}
+
 .ink-drawing.is-animated .ink-line {
     stroke-dasharray: 1000;
     animation: ink-write 24s linear infinite both;
@@ -336,6 +352,105 @@ h3 {
     76% { stroke-dashoffset: 1000; opacity: 1; }
     80%, 84% { stroke-dashoffset: 0; opacity: 1; }
     94%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+.ink-drawing-neuron.is-animated .neuron-branches {
+    animation-name: neuron-branches;
+}
+
+.ink-drawing-neuron.is-animated .neuron-soma {
+    animation-name: neuron-soma;
+}
+
+.ink-drawing-neuron.is-animated .neuron-nucleus {
+    animation-name: neuron-nucleus;
+}
+
+.ink-drawing-neuron.is-animated .neuron-charge {
+    stroke-dasharray: none;
+    animation-name: neuron-charge;
+}
+
+.ink-drawing-neuron.is-animated .neuron-signal {
+    stroke-dasharray: none;
+    stroke-width: 1.9;
+}
+
+.ink-drawing-neuron.is-animated .neuron-input-1 {
+    animation-name: neuron-input-1;
+}
+
+.ink-drawing-neuron.is-animated .neuron-input-2 {
+    animation-name: neuron-input-2;
+}
+
+.ink-drawing-neuron.is-animated .neuron-input-3 {
+    animation-name: neuron-input-3;
+}
+
+.ink-drawing-neuron.is-animated .neuron-output {
+    animation-name: neuron-output;
+}
+
+@keyframes neuron-branches {
+    0% { stroke-dashoffset: 1000; opacity: 0; }
+    2% { stroke-dashoffset: 1000; opacity: 1; }
+    24%, 89% { stroke-dashoffset: 0; opacity: 1; }
+    97%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes neuron-soma {
+    0%, 4% { stroke-dashoffset: 1000; opacity: 0; }
+    5% { stroke-dashoffset: 1000; opacity: 1; }
+    24%, 89% { stroke-dashoffset: 0; opacity: 1; }
+    97%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes neuron-nucleus {
+    0%, 20% { stroke-dashoffset: 1000; opacity: 0; }
+    21% { stroke-dashoffset: 1000; opacity: 1; }
+    28%, 89% { stroke-dashoffset: 0; opacity: 1; }
+    97%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes neuron-charge {
+    0%, 37% { opacity: 0; }
+    39%, 48% { opacity: 0.04; }
+    50%, 61% { opacity: 0.09; }
+    63%, 68% { opacity: 0.18; }
+    72%, 100% { opacity: 0; }
+}
+
+@keyframes neuron-input-1 {
+    0%, 29% { opacity: 0; transform: translate(82px, 111px); }
+    30% { opacity: 1; transform: translate(82px, 111px); }
+    34% { opacity: 1; transform: translate(143px, 121px); }
+    38% { opacity: 1; transform: translate(179px, 145px); }
+    39%, 100% { opacity: 0; transform: translate(188px, 149px); }
+}
+
+@keyframes neuron-input-2 {
+    0%, 40% { opacity: 0; transform: translate(65px, 160px); }
+    41% { opacity: 1; transform: translate(65px, 160px); }
+    45% { opacity: 1; transform: translate(118px, 168px); }
+    49% { opacity: 1; transform: translate(170px, 170px); }
+    50%, 100% { opacity: 0; transform: translate(181px, 171px); }
+}
+
+@keyframes neuron-input-3 {
+    0%, 52% { opacity: 0; transform: translate(91px, 253px); }
+    53% { opacity: 1; transform: translate(91px, 253px); }
+    57% { opacity: 1; transform: translate(144px, 226px); }
+    62% { opacity: 1; transform: translate(183px, 194px); }
+    63%, 100% { opacity: 0; transform: translate(193px, 187px); }
+}
+
+@keyframes neuron-output {
+    0%, 69% { opacity: 0; transform: translate(270px, 170px); }
+    70% { opacity: 1; transform: translate(270px, 170px); }
+    76% { opacity: 1; transform: translate(356px, 171px); }
+    82% { opacity: 1; transform: translate(423px, 170px); }
+    84%, 100% { opacity: 0; transform: translate(444px, 173px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

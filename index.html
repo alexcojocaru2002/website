@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400;1,8..60,500&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=ink-spikes">
+    <link rel="stylesheet" href="styles.css?v=neuron-study">
     <script src="drawing.js?v=ink-drawing" defer></script>
 </head>
 <body>
@@ -43,7 +43,7 @@
                             <a class="text-link" href="mailto:alex.cojocaru.2002@gmail.com">Get in touch</a>
                         </div>
                     </div>
-                    <div class="ink-drawing">
+                    <div class="ink-drawing ink-drawing-neuron">
                         <svg class="ink-canvas" viewBox="0 0 480 340" aria-hidden="true" focusable="false">
                             <defs>
                                 <pattern id="ink-dots" x="24" y="26" width="48" height="48" patternUnits="userSpaceOnUse">
@@ -56,14 +56,14 @@
                             </defs>
                             <rect class="ink-grid" x="24" y="26" width="432" height="288" fill="url(#ink-dots)" />
                             <g class="ink-strokes" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink-texture)">
-                                <path class="ink-line ink-line-main" pathLength="1000" d="M 132,74 C 173,72 277,75 329,73 Q 341,73 342,85 C 344,116 341,167 342,199 Q 342,211 330,212 C 281,214 178,210 131,212 Q 119,212 119,200 C 117,166 120,115 119,87 Q 119,75 132,74 M 141,89 C 188,88 271,91 320,89 Q 327,89 327,97 C 328,122 325,157 326,182 Q 326,189 318,189 C 274,190 186,187 141,189 Q 134,189 134,181 C 133,155 136,122 134,98 Q 134,90 141,89 M 216,213 Q 217,225 212,238 M 247,213 Q 246,226 252,238 M 195,239 Q 228,237 267,240 Q 272,240 273,246 Q 235,248 189,246 Q 189,241 195,239" />
-                                <path class="ink-line ink-line-keyboard" pathLength="1000" d="M 132,262 Q 225,260 329,263 Q 333,263 335,267 L 350,290 Q 351,294 346,294 Q 235,292 115,294 Q 110,294 113,289 L 127,266 Q 129,262 132,262 M 135,271 Q 222,269 326,272 M 130,279 Q 225,277 332,280 M 148,264 L 145,278 M 173,264 L 171,278 M 198,264 L 197,278 M 223,264 L 223,278 M 248,265 L 249,279 M 273,265 L 275,279 M 298,265 L 301,279 M 158,285 Q 224,284 292,286" />
-                                <path class="ink-line ink-line-axes" pathLength="1000" d="M 155,111 Q 156,138 155,168 Q 228,167 307,168 M 151,116 L 155,110 L 160,116 M 301,164 L 308,168 L 301,172" />
-                                <path class="ink-line ink-spike-1" pathLength="1000" d="M 177,167 Q 176,146 177,128 M 172,134 L 177,127 L 182,134" />
-                                <path class="ink-line ink-spike-2" pathLength="1000" d="M 196,167 Q 197,147 196,127 M 191,133 L 196,126 L 201,133" />
-                                <path class="ink-line ink-spike-3" pathLength="1000" d="M 229,167 Q 228,146 229,128 M 224,134 L 229,127 L 234,134" />
-                                <path class="ink-line ink-spike-4" pathLength="1000" d="M 265,168 Q 266,147 265,127 M 260,133 L 265,126 L 270,133" />
-                                <path class="ink-line ink-spike-5" pathLength="1000" d="M 287,168 Q 286,147 287,128 M 282,134 L 287,127 L 292,134" />
+                                <path class="ink-line neuron-branches" pathLength="1000" d="M 179,145 C 165,138 157,124 143,121 C 121,117 104,108 82,111 M 143,121 Q 133,103 119,97 Q 104,91 99,76 M 119,97 Q 120,80 131,69 M 103,110 Q 89,98 72,97 M 170,170 C 147,165 134,173 118,168 C 100,162 85,166 65,160 M 118,168 Q 106,150 92,144 M 94,165 Q 82,177 70,178 M 183,194 C 165,204 160,218 144,226 C 124,235 108,236 91,253 M 144,226 Q 146,244 133,260 M 114,238 Q 97,234 81,240 M 217,124 Q 213,106 220,89 M 220,89 Q 211,79 211,66 M 220,89 Q 232,80 238,68 M 219,213 Q 212,234 219,253 M 219,253 Q 209,264 209,278 M 219,253 Q 230,265 230,279 M 270,170 C 304,163 326,179 356,171 C 383,165 405,176 423,170 M 410,172 Q 424,156 441,151 M 423,170 L 444,173 M 414,173 Q 427,189 442,195" />
+                                <path class="ink-line neuron-soma" pathLength="1000" d="M 179,145 C 187,137 198,140 204,128 C 209,116 221,119 231,125 C 241,130 253,125 260,138 C 266,148 260,156 270,165 C 281,174 276,186 264,191 C 251,197 254,209 241,213 C 229,216 220,207 209,211 C 195,215 187,205 184,193 C 181,183 168,183 168,171 C 168,159 173,155 179,145" />
+                                <path class="ink-line neuron-nucleus" pathLength="1000" d="M 215,152 C 227,145 241,151 244,164 C 248,178 238,189 225,189 C 212,189 203,178 206,166 Q 208,156 215,152" />
+                                <path class="ink-line neuron-charge" fill="currentColor" stroke="none" opacity="0.06" d="M 215,152 C 227,145 241,151 244,164 C 248,178 238,189 225,189 C 212,189 203,178 206,166 Q 208,156 215,152" />
+                                <path class="ink-line neuron-signal neuron-input-1" transform="translate(119 115)" d="M -8,0 L -3,0 L 0,-10 L 3,0 L 8,0" />
+                                <path class="ink-line neuron-signal neuron-input-2" transform="translate(100 165)" d="M -8,0 L -3,0 L 0,-10 L 3,0 L 8,0" />
+                                <path class="ink-line neuron-signal neuron-input-3" transform="translate(122 234)" d="M -8,0 L -3,0 L 0,-10 L 3,0 L 8,0" />
+                                <path class="ink-line neuron-signal neuron-output" transform="translate(368 170)" d="M -10,0 L -4,0 L 0,-16 L 4,0 L 10,0" />
                             </g>
                         </svg>
                         <button class="drawing-toggle" type="button" aria-pressed="false" hidden>
