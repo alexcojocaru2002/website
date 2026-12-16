@@ -1,6 +1,7 @@
 # Alex Cojocaru
 
-A minimal personal website. Plain HTML and CSS; no build step or JavaScript.
+A minimal personal website. Plain HTML and CSS with a small JavaScript animation
+control; no build step or dependencies.
 
 ## Local preview
 
@@ -13,6 +14,10 @@ python3 -m http.server 8000
 Open <http://localhost:8000>. Edit `index.html` for content and `styles.css`
 for appearance. The site uses Iowan Old Style when installed, with Source Serif 4
 via Google Fonts as the web fallback and system serif fonts if it cannot load.
+
+The introduction includes an original inline SVG ink drawing, animated with CSS.
+`drawing.js` handles pause/play and stops motion while the drawing is offscreen.
+Reduced-motion preferences, printing, and disabled JavaScript show a still drawing.
 
 The original bachelor's date range was `2021 - 2014`. The page shows only
 the start year until the correct end year is confirmed.
