@@ -15,7 +15,8 @@ Open <http://localhost:8000>. Edit `index.html` for content and `styles.css`
 for appearance. The site uses Iowan Old Style when installed, with Source Serif 4
 via Google Fonts as the web fallback and system serif fonts if it cannot load.
 
-The introduction includes an original inline SVG ink drawing, animated with CSS.
+The introduction includes a hand-drawn computer on a dot grid, built as an inline
+SVG and animated with CSS.
 `drawing.js` handles pause/play and stops motion while the drawing is offscreen.
 Reduced-motion preferences, printing, and disabled JavaScript show a still drawing.
 

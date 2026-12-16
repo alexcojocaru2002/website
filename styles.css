@@ -205,12 +205,12 @@ h3 {
     animation: ink-write 24s linear infinite both;
 }
 
-.ink-drawing.is-animated .ink-line-orbit {
-    animation-name: ink-write-orbit;
+.ink-drawing.is-animated .ink-line-keyboard {
+    animation-name: ink-write-keyboard;
 }
 
-.ink-drawing.is-animated .ink-line-ring {
-    animation-name: ink-write-ring;
+.ink-drawing.is-animated .ink-line-terminal {
+    animation-name: ink-write-terminal;
 }
 
 .ink-drawing.is-paused .ink-line,
@@ -269,14 +269,14 @@ h3 {
     94%, 100% { stroke-dashoffset: 0; opacity: 0; }
 }
 
-@keyframes ink-write-orbit {
+@keyframes ink-write-keyboard {
     0%, 28% { stroke-dashoffset: 1000; opacity: 0; }
     29% { stroke-dashoffset: 1000; opacity: 1; }
     68%, 84% { stroke-dashoffset: 0; opacity: 1; }
     94%, 100% { stroke-dashoffset: 0; opacity: 0; }
 }
 
-@keyframes ink-write-ring {
+@keyframes ink-write-terminal {
     0%, 63% { stroke-dashoffset: 1000; opacity: 0; }
     64% { stroke-dashoffset: 1000; opacity: 1; }
     77%, 84% { stroke-dashoffset: 0; opacity: 1; }
