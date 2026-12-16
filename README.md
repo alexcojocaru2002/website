@@ -11,8 +11,8 @@ python3 -m http.server 8000
 ```
 
 Open <http://localhost:8000>. Edit `index.html` for content and `styles.css`
-for appearance. The site uses Space Grotesk via Google Fonts, with system
-sans-serif fallbacks if the font cannot load.
+for appearance. The site uses Iowan Old Style when installed, with Source Serif 4
+via Google Fonts as the web fallback and system serif fonts if it cannot load.
 
 The original bachelor's date range was `2021 - 2014`. The page shows only
 the start year until the correct end year is confirmed.
