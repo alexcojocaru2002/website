@@ -1,14 +1,14 @@
 # Alex Cojocaru
 
-A minimal personal website. Plain HTML and CSS with a small JavaScript animation
-control; no build step or dependencies.
+A minimal personal website. The public homepage uses plain HTML and CSS with a
+small JavaScript animation control; no build step or dependencies.
 
 ## Local preview
 
 From this directory, run:
 
 ```sh
-python3 -m http.server 8000
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 Open <http://localhost:8000>. Edit `index.html` for content and `styles.css`
@@ -27,6 +27,73 @@ Both drawings use the shared stylesheet and animation controls.
 
 The original bachelor's date range was `2021 - 2014`. The page shows only
 the start year until the correct end year is confirmed.
+
+## Private wishlist
+
+The separate `wishlist/` page has no link from the homepage. Open
+<http://localhost:8000/wishlist/> for a local preview, or append `wishlist/`
+to the published site's base URL. It asks search engines not to index it.
+
+The page has an ordered wishlist, a thin separator, and **Board game suggestions**
+in three columns (stacked on smaller screens). It inherits the homepage's font.
+To edit the content and its order, update `.private/wishlist.json` locally:
+
+```json
+{
+  "items": [
+    { "name": "Item name", "url": "https://example.com/item" }
+  ],
+  "boardGames": [
+    {
+      "title": "4+ player games",
+      "items": [ { "name": "Game name" } ]
+    },
+    { "title": "2 player games", "items": [] },
+    { "title": "Party games", "items": [] }
+  ]
+}
+```
+
+Each item's `url` is optional. Names without a URL appear as plain text.
+The earlier single-array source format is also supported.
+
+Then run the builder with Node.js 22 or newer (no packages to install):
+
+```sh
+node scripts/build-wishlist.mjs
+```
+
+The first run creates an empty source list and generates a random password if
+these files do not exist. The password is in `.private/wishlist-password.txt`.
+Keep it in a password manager and share it only with people who should see the
+list. To change it, replace that file with a single-line password or passphrase
+of at least 16 characters, then run the builder again.
+
+Commit and publish `wishlist/data.json` along with the page files. Keep
+`.private/` out of Git and deployment uploads; it contains the readable list
+and password. It is ignored by Git. The local Python preview server can serve
+these files, so use it only on your own machine, bound to localhost:
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+The builder encrypts the items with AES-256-GCM and a password-derived key
+(PBKDF2-SHA-256, 600,000 iterations) using the platform Web Crypto API. The
+browser decrypts them only after a successful password entry. No readable
+items, password, or decryption key are published or saved in browser storage.
+Refreshing the page or choosing **Lock wishlist** locks it again.
+
+This works on static hosting without a server or a build step for the main
+site. The password page and encrypted data remain publicly accessible; the
+password protects the content. Use HTTPS in production; Web Crypto also works
+on localhost for previewing. See the [Web Crypto API documentation](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/encrypt).
+
+Keep a backup of the local source and password. A fresh checkout contains only
+the encrypted data; restore both private files before rebuilding an existing
+wishlist. Changing a password does not revoke copies someone already unlocked.
+
+Run the wishlist checks with `node --test scripts/wishlist.test.mjs`.
 
 ## Remove `/website` from the GitHub Pages URL
 
