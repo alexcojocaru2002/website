@@ -44,6 +44,7 @@ test('named items can have no link; supplied links must use HTTP or HTTPS', () =
 
 test('both lists and all board game columns retain their order after unlocking', async () => {
     const wishlist = {
+        title: 'A personal reminder',
         items: [{ name: 'First item' }, { name: 'Second item', url: 'https://example.com/item' }],
         boardGames: [
             { title: 'Group games', items: [{ name: 'First game' }, { name: 'Second game' }] },
@@ -62,6 +63,12 @@ test('columns require a title and an item array', () => {
         { items: [], boardGames: [{ title: 'Games', items: {} }] },
     ]) {
         assert.throws(() => validateWishlist(value));
+    }
+});
+
+test('a custom page title must contain text', () => {
+    for (const title of [null, 123, '', '   ']) {
+        assert.throws(() => validateWishlist({ ...emptyWishlist, title }), /title must be a non-empty string/);
     }
 });
 

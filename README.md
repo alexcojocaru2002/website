@@ -40,6 +40,7 @@ To edit the content and its order, update `.private/wishlist.json` locally:
 
 ```json
 {
+  "title": "A personal reminder",
   "items": [
     { "name": "Item name", "url": "https://example.com/item" }
   ],
@@ -55,6 +56,8 @@ To edit the content and its order, update `.private/wishlist.json` locally:
 ```
 
 Each item's `url` is optional. Names without a URL appear as plain text.
+The optional `title` replaces the page heading after unlocking and is encrypted
+alongside the lists. Locking the page restores the generic Wishlist heading.
 The earlier single-array source format is also supported.
 
 Then run the builder with Node.js 22 or newer (no packages to install):

@@ -1,4 +1,4 @@
-import { decryptWishlist } from './crypto.mjs';
+import { decryptWishlist } from './crypto.mjs?v=reminder-title';
 
 const form = document.querySelector('#unlock-form');
 const passwordInput = document.querySelector('#wishlist-password');
@@ -9,6 +9,8 @@ const list = document.querySelector('#wishlist-items');
 const empty = document.querySelector('#wishlist-empty');
 const count = document.querySelector('#item-count');
 const lockButton = document.querySelector('#lock-wishlist');
+const pageHeading = document.querySelector('#wishlist-heading');
+const defaultHeading = pageHeading.textContent;
 let attempt = 0;
 
 function itemList(items) {
@@ -32,6 +34,8 @@ function itemList(items) {
 }
 
 function renderWishlist(wishlist) {
+    pageHeading.textContent = wishlist.title || defaultHeading;
+    pageHeading.classList.toggle('wishlist-reminder', Boolean(wishlist.title));
     list.replaceChildren();
     if (wishlist.items.length) list.append(itemList(wishlist.items));
     if (wishlist.boardGames.length) {
@@ -61,6 +65,8 @@ function renderWishlist(wishlist) {
 
 function lock({ focus = true } = {}) {
     attempt += 1;
+    pageHeading.textContent = defaultHeading;
+    pageHeading.classList.remove('wishlist-reminder');
     list.replaceChildren();
     count.textContent = '';
     empty.hidden = true;
@@ -124,7 +130,7 @@ form.addEventListener('submit', async (event) => {
     form.hidden = true;
     form.removeAttribute('aria-busy');
     content.hidden = false;
-    (total ? list : empty).focus();
+    pageHeading.focus();
 });
 
 lockButton.addEventListener('click', () => lock());

@@ -47,7 +47,11 @@ export function validateWishlist(value) {
     if (!value || !Array.isArray(value.boardGames)) {
         throw new Error('Wishlist needs items and a boardGames array.');
     }
+    if (value.title !== undefined && (typeof value.title !== 'string' || !value.title.trim())) {
+        throw new Error('The wishlist title must be a non-empty string.');
+    }
     return {
+        ...(value.title !== undefined ? { title: value.title.trim() } : {}),
         items: validateItems(value.items),
         boardGames: value.boardGames.map((column) => {
             if (!column || typeof column.title !== 'string' || !column.title.trim()) {
