@@ -66,8 +66,8 @@ node scripts/build-wishlist.mjs
 The first run creates an empty source list and generates a random password if
 these files do not exist. The password is in `.private/wishlist-password.txt`.
 Keep it in a password manager and share it only with people who should see the
-list. To change it, replace that file with a single-line password or passphrase
-of at least 16 characters, then run the builder again.
+list. To change it, replace that file with a non-empty single-line password or
+passphrase, then run the builder again. A long, unique passphrase is recommended.
 
 Commit and publish `wishlist/data.json` along with the page files. Keep
 `.private/` out of Git and deployment uploads; it contains the readable list

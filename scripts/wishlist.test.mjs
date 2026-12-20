@@ -90,3 +90,28 @@ test('builder creates usable local files and preserves an existing list if a pri
     assert.throws(build, /Restore both .private files/);
     assert.equal(await readFile(dataPath, 'utf8'), published);
 });
+
+test('builder accepts a chosen password and rejects an empty password without publishing changes', async () => {
+    const directory = await mkdtemp(join(tmpdir(), 'wishlist-password-test-'));
+    await mkdir(join(directory, 'scripts'));
+    await mkdir(join(directory, 'wishlist'));
+    await copyFile(new URL('./build-wishlist.mjs', import.meta.url), join(directory, 'scripts/build-wishlist.mjs'));
+    await copyFile(new URL('../wishlist/crypto.mjs', import.meta.url), join(directory, 'wishlist/crypto.mjs'));
+    const build = () => execFileSync(process.execPath, [join(directory, 'scripts/build-wishlist.mjs')], { stdio: 'pipe' });
+    build();
+
+    const passwordPath = join(directory, '.private/wishlist-password.txt');
+    const dataPath = join(directory, 'wishlist/data.json');
+    const chosenPassword = 'test-code';
+    await writeFile(passwordPath, `${chosenPassword}\n`);
+    build();
+    const published = await readFile(dataPath, 'utf8');
+    assert.deepEqual(await decryptWishlist(JSON.parse(published), chosenPassword), emptyWishlist);
+    assert.equal(published.includes(chosenPassword), false);
+
+    for (const invalid of ['\n', '   \n', 'first\nsecond\n']) {
+        await writeFile(passwordPath, invalid);
+        assert.throws(build, /Use a non-empty password on a single line/);
+        assert.equal(await readFile(dataPath, 'utf8'), published);
+    }
+});

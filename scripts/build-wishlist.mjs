@@ -36,8 +36,8 @@ try {
 
     const wishlist = validateWishlist(JSON.parse(await readFile(itemsFile, 'utf8')));
     const password = (await readFile(passwordFile, 'utf8')).replace(/\r?\n$/, '');
-    if (password.length < 16 || /[\r\n]/.test(password)) {
-        throw new Error('Use a password of at least 16 characters, on a single line.');
+    if (!password.trim() || /[\r\n]/.test(password)) {
+        throw new Error('Use a non-empty password on a single line.');
     }
     const encrypted = await encryptWishlist(wishlist, password);
     await writeFile(outputFile, `${JSON.stringify(encrypted, null, 2)}\n`);
